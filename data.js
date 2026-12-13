@@ -4,11 +4,13 @@
    File ini KHUSUS untuk mengatur daftar divisi dan tautan dokumen Google Drive.
 
    PETUNJUK SINGKAT:
-   1. Tempel link Google Slides / Sheets / Drive (wajib diawali https://)
+   1. Tempel link Google Slides / Sheets / Drive / Lark (wajib diawali https://)
       di antara tanda kutip ''.
    2. Jika link belum tersedia, biarkan kosong '' (otomatis tampil "Belum ada").
-   3. Pilihan `icon`: 'people' | 'box' | 'chart' | 'megaphone' | 'briefcase' | 'sparkles' | 'layers' | 'file'
-   4. Untuk menambah divisi baru, salin TEMPLATE di bagian bawah file ini.
+   3. Field opsional: tambahkan `pic: 'Nama'` atau `schedule: 'Hari 1 · 09:00'`
+      di dalam objek divisi jika ingin menampilkan info PIC / jadwal presentasi.
+   4. Pilihan `icon`: 'people' | 'box' | 'chart' | 'megaphone' | 'briefcase' | 'sparkles' | 'layers' | 'file'
+   5. Untuk menambah divisi baru, salin TEMPLATE di bagian bawah file ini.
    ============================================================================ */
 
 // ============================================================================
@@ -229,6 +231,8 @@ const divisions = [
     ink: '#374151',       // Warna garis ikon
     tint: '#f3f4f6',      // Warna gradien header kartu
     progress: '#6b7280',  // Warna progress bar
+    pic: '',              // Opsional: mis. 'Nama PIC'
+    schedule: '',         // Opsional: mis. 'Hari 1 · 09:00'
 
     // Link Folder Master Drive Divisi
     masterDrive: '',

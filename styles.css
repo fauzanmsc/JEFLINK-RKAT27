@@ -2,37 +2,73 @@
    STYLESHEET UTAMA — JEF GROUP RKAT 2027 DOCUMENT HUB
    ============================================================================
    DAFTAR SECTION:
-   1.  Variabel Warna, Spring Curve, & Reset Dasar
+   1.  Variabel Warna (Light & Dark Mode), Spring Curve, & Reset Dasar
    2.  Cursor Tangan & Efek Klik Ringan
-   3.  Topbar / Header Navigasi (Compact)
-   4.  Layout Utama & Hero Strip (Compact Fit-to-Screen)
-   5.  Workspace Toolbar, Pencarian & Filter Bar
-   6.  Grid & Kartu Divisi (Dengan Spotlight & Micro-Animasi)
-   7.  Akordeon ANNUAL REPORT & ANNUAL PLAN (Buka/Tutup Halus)
-   8.  Item Dokumen & Tombol Aksi
-   9.  Tombol Master Drive Divisi
-   10. Empty State, Notice, Footer & Toast Notifikasi
-   11. Keyframes & Efek Animasi
-   12. Responsif (Tablet, Mobile & Reduced Motion)
+   3.  Topbar / Header Navigasi & Tombol Tema
+   4.  Layout Utama, Hero Strip, Global Progress & Metrik Interaktif
+   5.  Workspace Toolbar, Pencarian (/), Filter Bar & View Switcher
+   6.  Strip Akses Cepat (Terakhir Dibuka)
+   7.  Grid 4 Kolom & Kartu Divisi (Dengan Spotlight & Info PIC/Jadwal)
+   8.  Akordeon ANNUAL REPORT & ANNUAL PLAN (Buka/Tutup Halus)
+   9.  Item Dokumen & Tombol Aksi
+   10. Mode Tampilan List (Baris Ringkas Semua Divisi)
+   11. Tombol Master Drive Divisi
+   12. Empty State, Notice, Footer & Toast Notifikasi
+   13. Keyframes & Efek Animasi
+   14. Responsif (Desktop 4 Kolom, Tablet, Mobile & Reduced Motion)
    ============================================================================ */
 
 /* ============================================================================
-   [SECTION 1] VARIABEL WARNA, SPRING CURVE, & RESET DASAR
+   [SECTION 1] VARIABEL WARNA (LIGHT & DARK MODE), SPRING CURVE, & RESET DASAR
    ============================================================================ */
 :root {
   --bg: #f5f5ef;
+  --bg-glow-1: #e7f3c845;
+  --bg-glow-2: #d9f76a24;
+  --topbar-bg: #f5f5efe6;
   --paper: #ffffff;
+  --surface: #fcfdf9;
+  --surface-soft: #f2f4ec;
+  --surface-hover: #f2f6ea;
   --ink: #17251e;
   --muted: #66726a;
   --line: #e3e8de;
+  --line-strong: #c5d5b3;
   --accent: #d9f76a;
   --accent-strong: #c8f03d;
   --dark: #17251e;
+  --dark-hover: #23382e;
+  --pill-bg: #e6eae0;
+  --badge-bg: #ffffffaa;
+  --doc-pending-bg: #fafaf8;
   --radius: 18px;
   --shadow: 0 10px 30px #24382a0b;
   --shadow-hover: 0 18px 38px #17251e16;
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tema Gelap (nyaman di ruang rapat proyektor / layar redup) */
+[data-theme="dark"] {
+  --bg: #0e1511;
+  --bg-glow-1: #d9f76a12;
+  --bg-glow-2: #48989412;
+  --topbar-bg: #0e1511e6;
+  --paper: #16211b;
+  --surface: #1b2821;
+  --surface-soft: #1f2e26;
+  --surface-hover: #24362d;
+  --ink: #eef4ed;
+  --muted: #98a99e;
+  --line: #27382e;
+  --line-strong: #3e5949;
+  --dark: #111b16;
+  --dark-hover: #1d2d25;
+  --pill-bg: #1c2a22;
+  --badge-bg: #16211bcc;
+  --doc-pending-bg: #141e18;
+  --shadow: 0 10px 30px #00000040;
+  --shadow-hover: 0 18px 38px #00000060;
 }
 
 * {
@@ -49,14 +85,15 @@ body {
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(circle at 12% 0%, #e7f3c845 0%, transparent 38%),
-    radial-gradient(circle at 92% 18%, #d9f76a24 0%, transparent 32%),
+    radial-gradient(circle at 12% 0%, var(--bg-glow-1) 0%, transparent 38%),
+    radial-gradient(circle at 92% 18%, var(--bg-glow-2) 0%, transparent 32%),
     var(--bg);
   color: var(--ink);
   font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 13.5px;
   line-height: 1.45;
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 button,
@@ -87,12 +124,23 @@ button {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-  outline: 2.5px solid #759322;
+  outline: 2.5px solid #8eb524;
   outline-offset: 3px;
 }
 
 button:disabled {
   cursor: not-allowed;
+}
+
+kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--muted);
 }
 
 svg {
@@ -108,21 +156,21 @@ svg {
 
 .shell {
   width: 100%;
-  max-width: 1340px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 24px;
 }
 
 /* ============================================================================
    [SECTION 2] CURSOR TANGAN & EFEK KLIK RINGAN
    ============================================================================ */
-/* Gunakan cursor tangan (pointer) yang responsif di semua elemen interaktif */
 a,
 button,
 [role="button"],
 .section-trigger,
 .chip,
 .toggle-all-btn,
+.metric,
 .doc.ready,
 .master-link:not(.unavailable) {
   cursor: pointer;
@@ -138,7 +186,7 @@ button,
   margin-left: -7px;
   margin-top: -7px;
   border-radius: 50%;
-  border: 1.8px solid #7ea31a;
+  border: 1.8px solid #8eb524;
   background: #d9f76a33;
   pointer-events: none;
   z-index: 9998;
@@ -147,13 +195,13 @@ button,
 }
 
 /* ============================================================================
-   [SECTION 3] TOPBAR / HEADER NAVIGASI (COMPACT)
+   [SECTION 3] TOPBAR / HEADER NAVIGASI & TOMBOL TEMA
    ============================================================================ */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: #f5f5efe6;
+  background: var(--topbar-bg);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line);
   animation: slide-down 0.45s var(--ease-smooth) both;
@@ -163,7 +211,7 @@ button,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 52px;
+  height: 50px;
   gap: 14px;
 }
 
@@ -174,14 +222,15 @@ button,
 }
 
 .brand-icon {
-  height: 32px;
-  width: 32px;
+  height: 31px;
+  width: 31px;
   border-radius: 10px;
-  background: var(--dark);
+  background: #17251e;
+  border: 1px solid #d9f76a40;
   display: grid;
   place-items: center;
   color: var(--accent);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 900;
   letter-spacing: -3px;
   padding-right: 3px;
@@ -211,7 +260,7 @@ button,
 .top-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .internal {
@@ -220,7 +269,7 @@ button,
   gap: 6px;
   font-size: 10.5px;
   font-weight: 700;
-  color: #5b6b60;
+  color: var(--muted);
   letter-spacing: 0.6px;
   text-transform: uppercase;
 }
@@ -236,19 +285,44 @@ button,
 
 .top-year {
   border: 1px solid var(--line);
-  background: #ffffffaa;
+  background: var(--badge-bg);
   border-radius: 99px;
-  padding: 5px 11px;
+  padding: 4.5px 11px;
   font-weight: 800;
   font-size: 11px;
 }
 
+.theme-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.theme-btn:hover {
+  background: var(--accent);
+  color: #17251e;
+  border-color: #93b32c;
+  transform: rotate(12deg) scale(1.06);
+}
+
 /* ============================================================================
-   [SECTION 4] LAYOUT UTAMA & HERO STRIP (COMPACT FIT-TO-SCREEN)
+   [SECTION 4] LAYOUT UTAMA, HERO STRIP, GLOBAL PROGRESS & METRIK INTERAKTIF
    ============================================================================ */
 .main {
   flex: 1;
-  padding-top: 14px;
+  padding-top: 12px;
   padding-bottom: 12px;
   display: flex;
   flex-direction: column;
@@ -256,17 +330,18 @@ button,
 
 .hero {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: 1.4fr 1fr;
   gap: 12px;
   align-items: stretch;
   animation: enter-up 0.5s var(--ease-smooth) both;
 }
 
 .hero-main {
-  background: var(--dark);
-  color: white;
+  background: #17251e;
+  color: #ffffff;
+  border: 1px solid #2a3e33;
   border-radius: 20px;
-  padding: 18px 26px;
+  padding: 15px 24px;
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -287,8 +362,8 @@ button,
 }
 
 .hero-main:before {
-  width: 240px;
-  height: 240px;
+  width: 230px;
+  height: 230px;
   border: 1px solid #d9f76a33;
   border-radius: 50%;
   right: -65px;
@@ -302,10 +377,10 @@ button,
 }
 
 .hero-main:after {
-  width: 125px;
-  height: 125px;
+  width: 120px;
+  height: 120px;
   background: linear-gradient(130deg, #d9f76a, #a9ce42);
-  border-radius: 30px;
+  border-radius: 28px;
   right: -52px;
   bottom: -62px;
   transform: rotate(35deg) translate(calc(var(--px) * -0.7), calc(var(--py) * -0.7));
@@ -317,7 +392,7 @@ button,
   gap: 7px;
   color: var(--accent);
   letter-spacing: 1.5px;
-  font-size: 10px;
+  font-size: 9.5px;
   text-transform: uppercase;
   font-weight: 800;
 }
@@ -328,10 +403,10 @@ button,
 }
 
 .hero h1 {
-  font-size: clamp(24px, 2.7vw, 35px);
-  line-height: 1.05;
+  font-size: clamp(22px, 2.5vw, 32px);
+  line-height: 1.06;
   letter-spacing: -0.05em;
-  margin: 6px 0 6px;
+  margin: 5px 0 4px;
   font-weight: 900;
 }
 
@@ -340,14 +415,50 @@ button,
 }
 
 .hero p {
-  max-width: 520px;
+  max-width: 560px;
   color: #c7d2c8;
-  font-size: 12.5px;
+  font-size: 12px;
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
-/* 3 Kotak Metrik Sejajar Horizontal agar Tinggi Compact */
+/* Progress bar kelengkapan global di dalam Hero */
+.global-progress {
+  margin-top: 10px;
+  max-width: 440px;
+}
+
+.global-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 10.5px;
+  color: #b7c8bc;
+  margin-bottom: 5px;
+}
+
+.global-progress-meta strong {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.global-track {
+  height: 6px;
+  border-radius: 99px;
+  background: #ffffff1f;
+  overflow: hidden;
+}
+
+.global-track span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #b5e342, var(--accent));
+  animation: grow 0.8s var(--ease-smooth) both;
+}
+
+/* 3 Kotak Metrik Sejajar & Interaktif (Klik untuk Filter Status) */
 .hero-side {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -355,34 +466,51 @@ button,
 }
 
 .metric {
+  appearance: none;
+  text-align: left;
   background: var(--paper);
-  border: 1px solid var(--line);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
   border-radius: 18px;
-  padding: 13px 14px;
+  padding: 12px 13px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 106px;
   box-shadow: var(--shadow);
-  transition: transform 0.3s var(--ease-spring), box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.28s var(--ease-spring),
+    box-shadow 0.25s ease,
+    border-color 0.2s ease;
 }
 
 .metric:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-hover);
+  border-color: var(--line-strong);
+}
+
+.metric.is-active {
+  border-color: #8eb524;
+  box-shadow: 0 0 0 3px #d9f76a55, var(--shadow);
 }
 
 .metric:first-child {
   background: var(--accent);
-  border: 0;
-  position: relative;
-  overflow: hidden;
+  color: #17251e;
+  border-color: transparent;
+}
+
+.metric:first-child.is-active {
+  border-color: #17251e;
 }
 
 .metric:first-child:after {
   content: '↗';
   position: absolute;
-  font-size: 64px;
+  font-size: 62px;
   line-height: 1;
   right: 6px;
   bottom: -10px;
@@ -397,17 +525,22 @@ button,
   gap: 6px;
   font-size: 10.5px;
   font-weight: 750;
-  color: #4f6055;
+  color: var(--muted);
+}
+
+.metric:first-child .metric-icon,
+.metric:first-child small {
+  color: #35473c;
 }
 
 .metric-icon svg {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
 }
 
 .metric strong {
-  font-size: 32px;
-  letter-spacing: -2px;
+  font-size: 30px;
+  letter-spacing: -1.8px;
   line-height: 1.05;
   font-weight: 850;
   display: block;
@@ -415,12 +548,12 @@ button,
 }
 
 .metric small {
-  color: #67746a;
-  font-size: 10px;
+  color: var(--muted);
+  font-size: 9.5px;
 }
 
 /* ============================================================================
-   [SECTION 5] WORKSPACE TOOLBAR, PENCARIAN & FILTER BAR
+   [SECTION 5] WORKSPACE TOOLBAR, PENCARIAN (/), FILTER BAR & VIEW SWITCHER
    ============================================================================ */
 .workspace {
   display: flex;
@@ -433,14 +566,14 @@ button,
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin: 14px 0 10px;
+  margin: 13px 0 9px;
   animation: enter-up 0.55s var(--ease-smooth) 0.06s both;
 }
 
 .workspace-title-wrap {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
@@ -449,41 +582,41 @@ button,
   font-weight: 850;
   letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: #70804c;
+  color: #7d9640;
 }
 
 .workspace-head h2 {
   margin: 0;
-  font-size: 20px;
-  letter-spacing: -0.7px;
+  font-size: 19px;
+  letter-spacing: -0.6px;
   line-height: 1.15;
 }
 
 .workspace-head p {
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11.5px;
 }
 
 .search {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: white;
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 8px 12px;
+  padding: 7px 11px;
   min-width: 240px;
-  max-width: 320px;
+  max-width: 330px;
   flex: 1;
   box-shadow: var(--shadow);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .search svg {
-  width: 16px;
-  height: 16px;
-  color: #7b887e;
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
 }
 
 .search input {
@@ -501,8 +634,13 @@ button,
 }
 
 .search:focus-within {
-  border-color: #809c37;
+  border-color: #8eb524;
   box-shadow: 0 0 0 3px #b9d55a38;
+}
+
+.search:focus-within .search-kbd,
+.search.has-query .search-kbd {
+  display: none;
 }
 
 .clear {
@@ -519,35 +657,36 @@ button,
   place-items: center;
 }
 
-/* Bar Filter Divisi, Periode & Toggle Buka/Tutup Semua */
+/* Filter Bar */
 .filterbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   animation: enter-up 0.55s var(--ease-smooth) 0.1s both;
 }
 
 .filters,
 .filter-right,
-.periods {
+.periods,
+.view-switch {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
 }
 
 .chip {
   border: 1px solid var(--line);
-  background: #ffffffaa;
+  background: var(--badge-bg);
   border-radius: 99px;
-  padding: 5.5px 12px;
+  padding: 5px 11px;
   white-space: nowrap;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 750;
-  color: #5d695f;
+  color: var(--muted);
   transition:
     transform 0.25s var(--ease-spring),
     background-color 0.2s ease,
@@ -556,7 +695,7 @@ button,
 }
 
 .chip:hover {
-  background: #e7edda;
+  background: var(--surface-hover);
   color: var(--ink);
   transform: translateY(-1px);
 }
@@ -566,46 +705,68 @@ button,
 }
 
 .chip.active {
-  background: var(--dark);
-  color: white;
-  border-color: var(--dark);
+  background: #17251e;
+  color: #ffffff;
+  border-color: #17251e;
 }
 
-.periods {
+[data-theme="dark"] .chip.active {
+  background: var(--accent);
+  color: #17251e;
+  border-color: var(--accent);
+}
+
+.periods,
+.view-switch {
   padding: 3px;
-  background: #e6eae0;
-  border-radius: 11px;
+  background: var(--pill-bg);
+  border-radius: 10px;
 }
 
-.periods .chip {
+.periods .chip,
+.view-btn {
   border: 0;
   background: transparent;
-  border-radius: 8px;
-  padding: 5px 10px;
+  border-radius: 7.5px;
+  padding: 4.5px 9px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 750;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.periods .chip:hover {
+.view-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.periods .chip:hover,
+.view-btn:hover {
   transform: none;
-  background: #ffffff80;
+  color: var(--ink);
 }
 
-.periods .chip.active {
-  background: white;
+.periods .chip.active,
+.view-btn.active {
+  background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 2px 6px #17251e14;
+  box-shadow: 0 2px 6px #17251e18;
 }
 
 .toggle-all-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  border: 1px dashed #b9c5ad;
-  background: #f9fbf4;
-  border-radius: 10px;
-  padding: 5.5px 11px;
-  font-size: 11.5px;
+  gap: 5px;
+  border: 1px dashed var(--line-strong);
+  background: var(--surface);
+  border-radius: 9px;
+  padding: 5px 10px;
+  font-size: 11px;
   font-weight: 750;
-  color: #48584b;
+  color: var(--ink);
   transition:
     transform 0.25s var(--ease-spring),
     background-color 0.2s ease,
@@ -613,8 +774,8 @@ button,
 }
 
 .toggle-all-btn svg {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   transition: transform 0.3s var(--ease-spring);
 }
 
@@ -625,17 +786,111 @@ button,
 .toggle-all-btn:hover {
   background: var(--accent);
   border-color: #93b32c;
-  color: var(--ink);
+  color: #17251e;
   transform: translateY(-1px);
 }
 
+.toggle-all-btn.is-hidden {
+  display: none;
+}
+
 /* ============================================================================
-   [SECTION 6] GRID & KARTU DIVISI (SPOTLIGHT & MICRO-ANIMASI)
+   [SECTION 6] STRIP AKSES CEPAT (TERAKHIR DIBUKA)
+   ============================================================================ */
+.recent-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 11px;
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  animation: enter-up 0.35s var(--ease-smooth) both;
+}
+
+.recent-bar[hidden] {
+  display: none;
+}
+
+.recent-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.recent-label svg {
+  width: 13px;
+  height: 13px;
+}
+
+.recent-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.recent-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3.5px 9px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.recent-pill:hover {
+  transform: translateY(-1px);
+  border-color: #8eb524;
+  background: var(--surface-hover);
+}
+
+.recent-tag {
+  font-size: 9.5px;
+  font-weight: 850;
+  padding: 1.5px 6px;
+  border-radius: 99px;
+  background: var(--tag-bg, #e6eae0);
+  color: var(--tag-ink, #17251e);
+}
+
+.recent-clear {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+
+.recent-clear:hover {
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+
+/* ============================================================================
+   [SECTION 7] GRID 4 KOLOM & KARTU DIVISI (SPOTLIGHT & INFO PIC/JADWAL)
    ============================================================================ */
 .division-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 13px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
   align-items: start;
 }
 
@@ -646,11 +901,11 @@ button,
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow);
-  animation: card-enter 0.52s var(--ease-spring) both;
+  animation: card-enter 0.48s var(--ease-spring) both;
   animation-delay: var(--delay, 0ms);
   transition:
-    transform 0.32s var(--ease-spring),
-    box-shadow 0.28s ease,
+    transform 0.3s var(--ease-spring),
+    box-shadow 0.25s ease,
     border-color 0.25s ease;
 }
 
@@ -662,16 +917,16 @@ button,
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
-    260px circle at var(--mx, 50%) var(--my, 50%),
-    #d9f76a26 0%,
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    #d9f76a24 0%,
     transparent 65%
   );
   transition: opacity 0.28s ease;
 }
 
 .division:hover {
-  transform: translateY(-4px);
-  border-color: #c5d5b3;
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
   box-shadow: var(--shadow-hover);
 }
 
@@ -679,24 +934,32 @@ button,
   opacity: 1;
 }
 
-/* Header Kartu Divisi (Compact Horizontal Layout) */
+/* Header Kartu Divisi (Compact) */
 .division-header {
-  padding: 13px 15px 11px;
-  background: linear-gradient(130deg, var(--tint), #fff 95%);
+  padding: 11px 13px 10px;
+  background: linear-gradient(130deg, var(--tint), var(--paper) 95%);
   border-bottom: 1px solid var(--line);
+}
+
+[data-theme="dark"] .division-header {
+  background: linear-gradient(
+    130deg,
+    color-mix(in srgb, var(--progress) 18%, var(--paper)),
+    var(--paper) 90%
+  );
 }
 
 .division-top {
   display: flex;
   align-items: center;
-  gap: 11px;
-  margin-bottom: 9px;
+  gap: 10px;
+  margin-bottom: 8px;
 }
 
 .division-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
   background: var(--color);
   color: var(--icon-ink);
   display: grid;
@@ -710,8 +973,8 @@ button,
 }
 
 .division-icon svg {
-  width: 21px;
-  height: 21px;
+  width: 19px;
+  height: 19px;
 }
 
 .division-title-group {
@@ -723,28 +986,71 @@ button,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
 }
 
 .code {
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 850;
-  letter-spacing: 1.1px;
+  letter-spacing: 1px;
   color: var(--muted);
-  border: 1px solid #17251e16;
-  background: #ffffffaa;
+  border: 1px solid var(--line);
+  background: var(--badge-bg);
   border-radius: 99px;
-  padding: 2.5px 8px;
+  padding: 2px 7px;
+}
+
+.share-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ease-spring);
+}
+
+.share-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.share-btn:hover {
+  background: var(--accent);
+  color: #17251e;
+  transform: scale(1.1);
 }
 
 .division h3 {
-  font-size: 16.5px;
-  letter-spacing: -0.5px;
+  font-size: 15px;
+  letter-spacing: -0.45px;
   line-height: 1.2;
-  margin: 4px 0 0;
+  margin: 3px 0 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Info opsional Jadwal & PIC (tampil hanya jika diisi di data.js) */
+.division-meta-tags {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+}
+
+.meta-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--badge-bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.5px 6px;
 }
 
 .progress-label {
@@ -752,13 +1058,13 @@ button,
   align-items: center;
   justify-content: space-between;
   color: var(--muted);
-  font-size: 10.5px;
-  margin-bottom: 5px;
+  font-size: 10px;
+  margin-bottom: 4px;
 }
 
 .track {
-  height: 5px;
-  background: #17251e12;
+  height: 4.5px;
+  background: var(--line);
   border-radius: 99px;
   overflow: hidden;
   position: relative;
@@ -784,36 +1090,36 @@ button,
 }
 
 .division-body {
-  padding: 10px 12px 12px;
+  padding: 9px 10px 10px;
 }
 
 /* ============================================================================
-   [SECTION 7] AKORDEON ANNUAL REPORT & ANNUAL PLAN (BUKA / TUTUP HALUS)
+   [SECTION 8] AKORDEON ANNUAL REPORT & ANNUAL PLAN (BUKA / TUTUP HALUS)
    ============================================================================ */
 .section {
   border: 1px solid var(--line);
-  border-radius: 13px;
-  background: #fcfdf9;
+  border-radius: 12px;
+  background: var(--surface);
   overflow: hidden;
   transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .section + .section {
-  margin-top: 8px;
+  margin-top: 7px;
 }
 
 .section.is-open {
-  border-color: #c8d6b7;
-  background: #ffffff;
-  box-shadow: 0 6px 18px #17251e08;
+  border-color: var(--line-strong);
+  background: var(--paper);
+  box-shadow: 0 6px 16px #17251e0a;
 }
 
 .section-trigger {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 9px 10px;
+  gap: 8px;
+  padding: 8px 9px;
   border: 0;
   background: transparent;
   text-align: left;
@@ -822,64 +1128,74 @@ button,
 }
 
 .section-trigger:hover {
-  background: #f2f6ea;
+  background: var(--surface-hover);
 }
 
 .section-number {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 850;
-  background: #e9eee0;
-  border-radius: 8px;
-  min-width: 26px;
-  height: 26px;
+  background: var(--surface-soft);
+  border-radius: 7px;
+  min-width: 24px;
+  height: 24px;
   display: grid;
   place-items: center;
-  color: #5a6a55;
+  color: var(--muted);
   transition: background-color 0.22s ease, color 0.22s ease, transform 0.25s var(--ease-spring);
 }
 
 .section.is-open .section-number {
-  background: var(--dark);
+  background: #17251e;
   color: var(--accent);
   transform: scale(1.05);
+}
+
+[data-theme="dark"] .section.is-open .section-number {
+  background: var(--accent);
+  color: #17251e;
 }
 
 .section-title {
   flex: 1;
   min-width: 0;
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 850;
   line-height: 1.2;
-  letter-spacing: 0.05px;
+  letter-spacing: 0.04px;
 }
 
 .section-title small {
   display: block;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 500;
   color: var(--muted);
   margin-top: 1px;
 }
 
 .section-pill {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 800;
-  padding: 2.5px 7px;
+  padding: 2px 6.5px;
   border-radius: 99px;
-  background: #edf1e5;
-  color: #546657;
+  background: var(--surface-soft);
+  color: var(--muted);
   white-space: nowrap;
 }
 
 .section-pill.all-ready {
   background: #e3f4d7;
-  color: #2c6c39;
+  color: #256432;
+}
+
+[data-theme="dark"] .section-pill.all-ready {
+  background: #20452b;
+  color: #9be8ad;
 }
 
 .section-chevron {
-  width: 22px;
-  height: 22px;
-  border-radius: 7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
   display: grid;
   place-items: center;
   color: var(--muted);
@@ -887,17 +1203,16 @@ button,
 }
 
 .section-chevron svg {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
 }
 
 .section.is-open .section-chevron {
   transform: rotate(180deg);
-  background: #eef4df;
+  background: var(--surface-hover);
   color: var(--ink);
 }
 
-/* Animasi expand/collapse mulus menggunakan CSS Grid rows */
 .section-panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -914,27 +1229,27 @@ button,
 
 .section-panel-inner {
   overflow: hidden;
-  padding: 0 9px;
+  padding: 0 8px;
   transition: padding 0.3s var(--ease-smooth);
 }
 
 .section.is-open .section-panel-inner {
-  padding: 2px 9px 9px;
+  padding: 2px 8px 8px;
 }
 
 /* ============================================================================
-   [SECTION 8] ITEM DOKUMEN & TOMBOL AKSI
+   [SECTION 9] ITEM DOKUMEN & TOMBOL AKSI
    ============================================================================ */
 .doc {
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 9px;
+  gap: 7px;
+  padding: 6.5px 8px;
   margin-top: 6px;
-  min-height: 48px;
-  background: #fff;
+  min-height: 46px;
+  background: var(--paper);
   transform: translateY(-4px);
   transition:
     transform 0.26s var(--ease-spring),
@@ -949,23 +1264,23 @@ button,
 
 .doc.ready:hover {
   transform: translateX(3px);
-  border-color: #aec296;
-  background: #fafdf4;
+  border-color: var(--line-strong);
+  background: var(--surface-hover);
   box-shadow: 0 4px 12px #17251e0c;
 }
 
 .file-icon {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 32px;
+  width: 28px;
+  height: 30px;
   flex-shrink: 0;
-  border-radius: 8px;
+  border-radius: 7.5px;
 }
 
 .file-icon svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
 }
 
 .slides {
@@ -978,12 +1293,21 @@ button,
   color: #26764a;
 }
 
+.lark {
+  background: #e2ecff;
+  color: #2959b8;
+}
+
 .doc-label {
   flex: 1;
   min-width: 0;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 750;
   line-height: 1.25;
+}
+
+.doc-label a {
+  display: block;
 }
 
 .doc-label small {
@@ -996,17 +1320,17 @@ button,
 
 .doc.pending {
   border-style: dashed;
-  background: #fafaf8;
+  background: var(--doc-pending-bg);
 }
 
 .doc.pending .file-icon {
   filter: grayscale(1);
-  opacity: 0.65;
+  opacity: 0.6;
 }
 
 .pending-label {
   font-size: 9.5px;
-  color: #8d8068;
+  color: var(--muted);
   font-weight: 650;
   white-space: nowrap;
 }
@@ -1014,16 +1338,16 @@ button,
 .doc-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
 }
 
 .icon-btn {
   border: 0;
-  border-radius: 8px;
+  border-radius: 7px;
   background: transparent;
-  color: #718075;
-  width: 26px;
-  height: 27px;
+  color: var(--muted);
+  width: 25px;
+  height: 26px;
   display: grid;
   place-items: center;
   padding: 0;
@@ -1032,54 +1356,216 @@ button,
 
 .icon-btn:hover {
   background: var(--accent);
-  color: var(--ink);
-  transform: scale(1.12);
+  color: #17251e;
+  transform: scale(1.1);
 }
 
 .icon-btn svg {
-  width: 14px;
-  height: 14px;
+  width: 13.5px;
+  height: 13.5px;
 }
 
 .open-btn {
-  background: #edf1e6;
+  background: var(--surface-soft);
   color: var(--ink);
 }
 
 /* ============================================================================
-   [SECTION 9] TOMBOL MASTER DRIVE DIVISI
+   [SECTION 10] MODE TAMPILAN LIST (BARIS RINGKAS SEMUA DIVISI)
+   ============================================================================ */
+.division-grid.list-view {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.list-row {
+  display: grid;
+  grid-template-columns: 245px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  animation: card-enter 0.38s var(--ease-spring) both;
+  animation-delay: var(--delay, 0ms);
+  transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.list-row:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-hover);
+}
+
+.list-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.list-identity h3 {
+  font-size: 14px;
+  margin: 2px 0 0;
+  letter-spacing: -0.35px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-progress {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.list-docs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.list-doc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: transform 0.2s var(--ease-spring), border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.list-doc-pill.ready:hover {
+  transform: translateY(-1px);
+  border-color: #8eb524;
+  background: var(--surface-hover);
+}
+
+.list-doc-pill.pending {
+  border-style: dashed;
+  color: var(--muted);
+  background: var(--doc-pending-bg);
+  opacity: 0.72;
+  cursor: default;
+}
+
+.list-doc-pill svg {
+  width: 13px;
+  height: 13px;
+}
+
+.list-doc-badge {
+  font-size: 9px;
+  font-weight: 850;
+  padding: 1.5px 5px;
+  border-radius: 5px;
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+
+.list-doc-pill.slides .list-doc-badge {
+  background: #fff1cf;
+  color: #a36b08;
+}
+
+.list-doc-pill.sheets .list-doc-badge {
+  background: #e5f4e7;
+  color: #26764a;
+}
+
+.list-doc-pill.lark .list-doc-badge {
+  background: #e2ecff;
+  color: #2959b8;
+}
+
+.list-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.list-master-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: #17251e;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
+}
+
+.list-master-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.list-master-btn:hover {
+  transform: translateY(-1px);
+  background: var(--dark-hover);
+}
+
+[data-theme="dark"] .list-master-btn {
+  background: var(--accent);
+  color: #17251e;
+}
+
+.list-master-btn.unavailable {
+  background: var(--surface-soft);
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  cursor: default;
+}
+
+/* ============================================================================
+   [SECTION 11] TOMBOL MASTER DRIVE DIVISI
    ============================================================================ */
 .master {
-  margin-top: 10px;
+  margin-top: 8px;
   border-top: 1px solid var(--line);
-  padding-top: 9px;
+  padding-top: 8px;
 }
 
 .master-link {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: var(--dark);
-  color: white;
+  gap: 7px;
+  background: #17251e;
+  color: #ffffff;
   border: 0;
-  border-radius: 11px;
-  padding: 8.5px 11px;
+  border-radius: 10px;
+  padding: 7.5px 10px;
   text-align: left;
   font-weight: 750;
-  font-size: 11.5px;
+  font-size: 11px;
   transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-theme="dark"] .master-link:not(.unavailable) {
+  background: #23382e;
+  border: 1px solid #355243;
 }
 
 .master-link:not(.unavailable):hover {
   transform: translateY(-2px);
-  background: #23382e;
+  background: var(--dark-hover);
   box-shadow: 0 8px 18px #17251e28;
 }
 
 .master-link svg {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
 }
 
 .master-link .end {
@@ -1088,25 +1574,25 @@ button,
 }
 
 .master-link.unavailable {
-  background: #f2f3ef;
-  color: #727c72;
-  border: 1px dashed #d4d9d0;
+  background: var(--surface-soft);
+  color: var(--muted);
+  border: 1px dashed var(--line);
   cursor: default;
 }
 
 .master-link small {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 500;
   margin-left: auto;
   color: inherit;
 }
 
 /* ============================================================================
-   [SECTION 10] EMPTY STATE, NOTICE, FOOTER & TOAST NOTIFIKASI
+   [SECTION 12] EMPTY STATE, NOTICE, FOOTER & TOAST NOTIFIKASI
    ============================================================================ */
 .empty {
-  padding: 36px 20px;
-  border: 1px dashed #cbd2c6;
+  padding: 34px 20px;
+  border: 1px dashed var(--line-strong);
   text-align: center;
   border-radius: 18px;
   color: var(--muted);
@@ -1114,27 +1600,44 @@ button,
 }
 
 .empty svg {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   margin-bottom: 8px;
 }
 
 .empty strong {
   display: block;
   color: var(--ink);
-  font-size: 16px;
+  font-size: 15px;
+}
+
+.empty-reset {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-size: 11.5px;
+  font-weight: 750;
+}
+
+.empty-reset:hover {
+  background: var(--accent);
+  color: #17251e;
+  border-color: #8eb524;
 }
 
 .notice {
   margin: auto 0 0;
-  padding-top: 12px;
+  padding-top: 10px;
 }
 
 .notice-box {
-  padding: 8px 13px;
+  padding: 7.5px 12px;
   border: 1px solid var(--line);
-  background: #ffffff90;
-  border-radius: 12px;
+  background: var(--badge-bg);
+  border-radius: 11px;
   color: var(--muted);
   font-size: 11px;
   display: flex;
@@ -1143,16 +1646,16 @@ button,
 }
 
 .notice-box svg {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
 }
 
 .footer {
   border-top: 1px solid var(--line);
-  padding: 10px 0 12px;
+  padding: 9px 0 11px;
   color: var(--muted);
   font-size: 11px;
-  background: #f5f5efaa;
+  background: var(--topbar-bg);
 }
 
 .footer .shell {
@@ -1171,18 +1674,18 @@ button,
   bottom: 20px;
   left: 50%;
   transform: translate(-50%, 18px) scale(0.95);
-  background: var(--dark);
-  color: white;
-  border: 1px solid #d9f76a55;
+  background: #17251e;
+  color: #ffffff;
+  border: 1px solid #d9f76a66;
   border-radius: 12px;
   padding: 10px 16px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   opacity: 0;
   pointer-events: none;
   transition: transform 0.3s var(--ease-spring), opacity 0.22s ease;
   z-index: 50;
-  box-shadow: 0 12px 30px #17251e45;
+  box-shadow: 0 12px 30px #00000045;
   max-width: calc(100% - 32px);
   text-align: center;
 }
@@ -1193,7 +1696,7 @@ button,
 }
 
 /* ============================================================================
-   [SECTION 11] KEYFRAMES & EFEK ANIMASI
+   [SECTION 13] KEYFRAMES & EFEK ANIMASI
    ============================================================================ */
 @keyframes slide-down {
   from {
@@ -1220,7 +1723,7 @@ button,
 @keyframes card-enter {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.97);
+    transform: translateY(14px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -1285,11 +1788,17 @@ button,
 }
 
 /* ============================================================================
-   [SECTION 12] RESPONSIF (TABLET, MOBILE & REDUCED MOTION)
+   [SECTION 14] RESPONSIF (DESKTOP 4 KOLOM, TABLET, MOBILE & REDUCED MOTION)
    ============================================================================ */
-@media (max-width: 1080px) {
+@media (max-width: 1199px) {
+  .division-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
   .shell {
-    padding: 0 20px;
+    padding: 0 18px;
   }
   .hero {
     grid-template-columns: 1fr;
@@ -1297,14 +1806,21 @@ button,
   .division-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .list-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .list-right {
+    justify-content: flex-end;
+  }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 640px) {
   .shell {
     padding: 0 14px;
   }
   .topbar .shell {
-    height: 50px;
+    height: 48px;
   }
   .top-year {
     display: none;
@@ -1313,21 +1829,21 @@ button,
     font-size: 9px;
   }
   .hero-main {
-    padding: 18px 18px;
+    padding: 15px 16px;
   }
   .hero-side {
     gap: 8px;
   }
   .metric {
-    min-height: 92px;
-    padding: 10px 11px;
+    min-height: 88px;
+    padding: 10px 10px;
     border-radius: 14px;
   }
   .metric strong {
-    font-size: 26px;
+    font-size: 24px;
   }
   .metric-icon {
-    font-size: 9.5px;
+    font-size: 9px;
     gap: 4px;
   }
   .metric-icon svg {
@@ -1337,15 +1853,18 @@ button,
   .workspace-head {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
+    gap: 9px;
   }
   .search {
     max-width: none;
     min-width: 0;
   }
+  .search-kbd {
+    display: none;
+  }
   .division-grid {
     grid-template-columns: 1fr;
-    gap: 11px;
+    gap: 10px;
   }
   .filterbar,
   .filter-right {
@@ -1357,6 +1876,7 @@ button,
   }
   .periods .chip {
     flex: 1;
+    justify-content: center;
   }
   .footer .shell {
     flex-direction: column;

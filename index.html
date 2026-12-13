@@ -2,32 +2,58 @@
 <html lang="id">
 
 <!-- ==========================================================================
-     PETA STRUKTUR PROYEK - JEF GROUP RKAT 2027 DOCUMENT HUB
+     PETA STRUKTUR PROYEK — JEF GROUP RKAT 2027 DOCUMENT HUB
      ==========================================================================
      - index.html  : Kerangka halaman utama (file ini)
-     - styles.css  : Tampilan compact, animasi, & custom cursor
+     - styles.css  : Tampilan compact, 4 kolom, list view, dark mode, & animasi
      - data.js     : <== EDIT / TAMBAH LINK DOKUMEN DI FILE INI!
-     - app.js      : Logika akordeon, pencarian, filter, & interaksi kursor
+     - app.js      : Logika akordeon, filter, pencarian, share link, & recent
 
      BAGIAN DI DALAM INDEX.HTML:
-     1. HEAD & STYLESHEET
-     2. HEADER / TOPBAR
-     3. HERO & METRIK RINGKASAN
-     4. WORKSPACE DOKUMEN DIVISI
+     1. HEAD, FAVICON, OPEN GRAPH & STYLESHEET
+     2. HEADER / TOPBAR (BRAND & THEME TOGGLE)
+     3. HERO, GLOBAL PROGRESS & METRIK INTERAKTIF
+     4. WORKSPACE DOKUMEN DIVISI (SEARCH, FILTER, VIEW MODE, RECENT & GRID)
      5. FOOTER & TOAST NOTIFIKASI
      6. SCRIPTS (DATA.JS & APP.JS)
      ========================================================================== -->
 
 <!-- ==========================================================================
-     [SECTION 1] HEAD & STYLESHEET
+     [SECTION 1] HEAD, FAVICON, OPEN GRAPH & STYLESHEET
      ========================================================================== -->
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f5ef">
+  <meta name="theme-color" content="#f5f5ef" id="themeColorMeta">
   <meta name="robots" content="noindex, nofollow">
-  <title>RKAT 2027 -JEF Group Document Hub</title>
+  <meta name="description" content="Portal dokumen internal RKAT 2027 JEF Group — laporan realisasi 2026 dan rencana kerja 2027 seluruh divisi.">
+
+  <!-- Open Graph (Preview rapi saat link dibagikan di WhatsApp / Slack / Teams) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="RKAT 2027 — JEF Group Document Hub">
+  <meta property="og:description" content="Satu ruang untuk seluruh materi rapat kerja RKAT 2027 dari setiap divisi JEF Group.">
+
+  <!-- Custom SVG Favicon (Logo J. dark-lime) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2317251e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-weight='900' font-size='34' letter-spacing='-3' fill='%23d9f76a'%3EJ.%3C/text%3E%3C/svg%3E"
+  >
+
+  <title>RKAT 2027 — JEF Group Document Hub</title>
+
+  <!-- Terapkan tema tersimpan sejak awal agar tidak berkedip saat halaman dimuat -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('jef_rkat_theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Stylesheet terpisah -->
   <link rel="stylesheet" href="styles.css">
@@ -40,7 +66,7 @@
        ======================================================================== -->
   <header class="topbar">
     <div class="shell">
-      <a class="brand" href="#top" aria-label="JEF Group, halaman utama" data-cursor="Beranda">
+      <a class="brand" href="#top" aria-label="JEF Group, halaman utama">
         <div class="brand-icon" aria-hidden="true">J.</div>
         <div>
           <div class="brand-name">JEF GROUP</div>
@@ -53,6 +79,13 @@
           <span class="dot"></span> Internal management
         </span>
         <span class="top-year">RKAT 2027</span>
+        <button
+          type="button"
+          id="themeToggle"
+          class="theme-btn"
+          aria-label="Ganti mode tampilan gelap/terang"
+          title="Ganti Mode Gelap / Terang"
+        ></button>
       </div>
     </div>
   </header>
@@ -63,7 +96,7 @@
   <main id="top" class="shell main">
 
     <!-- ======================================================================
-         [SECTION 3] HERO & METRIK RINGKASAN
+         [SECTION 3] HERO, GLOBAL PROGRESS & METRIK RINGKASAN
          ====================================================================== -->
     <section class="hero" aria-label="Ringkasan portal">
       <div class="hero-main">
@@ -73,12 +106,15 @@
         </div>
         <h1>RKAT <span>2027.</span> Document Hub</h1>
         <p>
-          Satu ruang compact untuk seluruh materi rapat kerja - klik kategori
+          Satu ruang compact untuk seluruh materi rapat kerja — klik kategori
           <strong>Annual Report</strong> atau <strong>Annual Plan</strong> untuk membuka dokumen.
         </p>
+
+        <!-- Progress bar kelengkapan total seluruh divisi (diisi oleh app.js) -->
+        <div class="global-progress" id="globalProgress"></div>
       </div>
 
-      <!-- Kotak metrik (Total Divisi, Tersedia, Belum Ada) diisi oleh app.js -->
+      <!-- Kotak metrik interaktif (klik untuk filter Tersedia / Belum Ada) -->
       <div class="hero-side" id="metrics"></div>
     </section>
 
@@ -87,13 +123,13 @@
          ====================================================================== -->
     <section class="workspace" aria-labelledby="workspace-title">
 
-      <!-- 4.1. Judul Workspace & Kolom Pencarian -->
+      <!-- 4.1. Judul Workspace & Kolom Pencarian (Shortcut '/') -->
       <div class="workspace-head">
         <div>
           <div class="kicker">01 / Document workspace</div>
           <div class="workspace-title-wrap">
             <h2 id="workspace-title">Dokumen Divisi</h2>
-            <p>Klik kategori di tiap divisi untuk membuka atau menutup daftar dokumen.</p>
+            <p>Klik kategori di tiap divisi, atau beralih ke mode List untuk melihat semua link sekaligus.</p>
           </div>
         </div>
 
@@ -102,28 +138,38 @@
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-4-4" />
           </svg>
-          <input id="search" type="search" placeholder="Cari divisi atau dokumen..."
-            aria-label="Cari divisi atau dokumen" autocomplete="off">
-          <button id="clear" class="clear" aria-label="Hapus pencarian" data-cursor="Hapus">✕</button>
+          <input
+            id="search"
+            type="search"
+            placeholder="Cari divisi, dokumen, atau PIC..."
+            aria-label="Cari divisi, dokumen, atau PIC"
+            autocomplete="off"
+          >
+          <kbd class="search-kbd" id="searchKbd" title="Tekan / untuk cari">/</kbd>
+          <button type="button" id="clear" class="clear" aria-label="Hapus pencarian">✕</button>
         </div>
       </div>
 
-      <!-- 4.2. Filter Divisi, Filter Periode & Tombol Buka/Tutup Semua -->
+      <!-- 4.2. Filter Divisi, Periode, Mode Tampilan (Grid/List) & Buka/Tutup Semua -->
       <div class="filterbar">
         <div class="filters" id="divFilters" aria-label="Filter divisi"></div>
 
         <div class="filter-right">
           <div class="periods" id="periodFilters" aria-label="Filter periode"></div>
-          <button type="button" id="toggleAllBtn" class="toggle-all-btn" aria-pressed="false" data-cursor="Buka">
+          <div class="view-switch" id="viewToggle" role="group" aria-label="Mode tampilan"></div>
+          <button type="button" id="toggleAllBtn" class="toggle-all-btn" aria-pressed="false">
             Buka Semua
           </button>
         </div>
       </div>
 
-      <!-- 4.3. Grid Kartu Divisi (diisi otomatis oleh app.js) -->
+      <!-- 4.3. Strip Akses Cepat: Terakhir Dibuka (muncul otomatis jika ada riwayat) -->
+      <div id="recentBar" class="recent-bar" hidden></div>
+
+      <!-- 4.4. Grid / List Kartu Divisi (diisi otomatis oleh app.js) -->
       <div id="grid" class="division-grid" aria-live="polite"></div>
 
-      <!-- 4.4. Catatan Informasi Akses Dokumen -->
+      <!-- 4.5. Catatan Informasi Akses Dokumen -->
       <div class="notice">
         <div class="notice-box">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -131,8 +177,8 @@
             <path d="M12 11v5m0-9h.01" />
           </svg>
           <span>
-            Dokumen dibuka di Google Workspace mengikuti izin berbagi masing-masing file.
-            Tautan berstatus belum tersedia akan aktif otomatis setelah diisi di <strong>data.js</strong>.
+            Dokumen dibuka di Google Workspace / Lark mengikuti izin berbagi masing-masing file.
+            Tekan <kbd>/</kbd> untuk mencari cepat, atau klik ikon bagikan di kartu untuk menyalin link khusus divisi.
           </span>
         </div>
       </div>
@@ -150,7 +196,7 @@
     </div>
   </footer>
 
-  <!-- Pop-up notifikasi saat menyalin link -->
+  <!-- Pop-up notifikasi -->
   <div id="toast" class="toast" role="status"></div>
 
   <!-- ========================================================================
@@ -160,5 +206,4 @@
   <script src="app.js"></script>
 
 </body>
-
 </html>
