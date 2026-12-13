@@ -20,19 +20,23 @@
 // [SECTION 1] KOLEKSI IKON SVG
 // ============================================================================
 const paths = {
-  people:   '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M15 3.2a4 4 0 0 1 0 7.6"/><circle cx="9" cy="7" r="4"/>',
-  box:      '<path d="M3 7 12 3l9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10M7.5 5l9 4"/>',
-  chart:    '<path d="M3 3v18h18M7 15l4-4 4 3 6-7m-5 0h5v5"/>',
-  slides:   '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M7 8h10v7H7zM8 18h8"/>',
-  sheets:   '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M7 8h10v9H7zM7 11h10m-10 3h10m-5-6v9"/>',
-  external: '<path d="M13 5h6v6m0-6-9 9m8 0v5H5V6h5"/>',
-  copy:     '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
-  folder:   '<path d="M3 7V5h6l2 2h10v12H3z"/>',
-  file:     '<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',
-  search:   '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
-  clock:    '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  chevron:  '<path d="m6 9 6 6 6-6"/>',
-  chevrons: '<path d="m7 13 5 5 5-5M7 6l5 5 5-5"/>',
+  people:    '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M15 3.2a4 4 0 0 1 0 7.6"/><circle cx="9" cy="7" r="4"/>',
+  box:       '<path d="M3 7 12 3l9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10M7.5 5l9 4"/>',
+  chart:     '<path d="M3 3v18h18M7 15l4-4 4 3 6-7m-5 0h5v5"/>',
+  megaphone: '<path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-13 5h18"/>',
+  sparkles:  '<path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3Z"/><path d="M19 3v4m2-2h-4"/>',
+  layers:    '<path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/>',
+  slides:    '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M7 8h10v7H7zM8 18h8"/>',
+  sheets:    '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M7 8h10v9H7zM7 11h10m-10 3h10m-5-6v9"/>',
+  external:  '<path d="M13 5h6v6m0-6-9 9m8 0v5H5V6h5"/>',
+  copy:      '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
+  folder:    '<path d="M3 7V5h6l2 2h10v12H3z"/>',
+  file:      '<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',
+  search:    '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  clock:     '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  chevron:   '<path d="m6 9 6 6 6-6"/>',
+  chevrons:  '<path d="m7 13 5 5 5-5M7 6l5 5 5-5"/>',
 };
 
 // ============================================================================
@@ -59,23 +63,34 @@ const safeUrl = (str) => {
   }
 };
 
-const docsFor = (division, section) => [
-  {
-    title: 'Deck Presentasi',
-    type: 'Google Slides',
-    icon: 'slides',
-    url: safeUrl(division[section.id].deck),
-  },
-  {
-    title: section.sheet,
-    type: 'Google Sheets',
-    icon: 'sheets',
-    url: safeUrl(division[section.id].sheet),
-  },
-];
+const sectionsFor = (division) =>
+  sections.filter((sec) => Boolean(division[sec.id]));
+
+const docsFor = (division, section) => {
+  const group = division[section.id];
+  if (!group) return [];
+
+  return [
+    {
+      title: 'Deck Presentasi',
+      type: 'Google Slides',
+      icon: 'slides',
+      url: safeUrl(group.deck),
+    },
+    {
+      title: section.sheet,
+      type: 'Google Sheets',
+      icon: 'sheets',
+      url: safeUrl(group.sheet),
+    },
+  ];
+};
+
+const totalCount = (division) =>
+  sectionsFor(division).flatMap((sec) => docsFor(division, sec)).length;
 
 const readyCount = (division) =>
-  sections.flatMap((sec) => docsFor(division, sec)).filter((doc) => doc.url).length;
+  sectionsFor(division).flatMap((sec) => docsFor(division, sec)).filter((doc) => doc.url).length;
 
 // Animasi hitung naik angka pada kotak metrik
 function animateCounter(el, target) {
@@ -125,7 +140,7 @@ const heroMainEl = document.querySelector('.hero-main');
 // ============================================================================
 function renderMetrics() {
   const allReady = divisions.reduce((sum, d) => sum + readyCount(d), 0);
-  const total = divisions.length * sections.length * 2;
+  const total = divisions.reduce((sum, d) => sum + totalCount(d), 0);
   const pending = Math.max(total - allReady, 0);
 
   metricsEl.innerHTML = `
@@ -260,10 +275,12 @@ function render() {
     .forEach((d) => {
       const matchDiv = `${d.name} ${d.code} divisi`.toLowerCase().includes(q);
 
-      const secs = sections
+      const divSections = sectionsFor(d);
+      const secs = divSections
         .filter((s) => activePeriod === 'all' || activePeriod === s.id)
         .map((s) => ({
           s,
+          secNumber: String(divSections.findIndex((x) => x.id === s.id) + 1).padStart(2, '0'),
           docs: docsFor(d, s).filter((doc) =>
             !q ||
             matchDiv ||
@@ -280,7 +297,8 @@ function render() {
       if (!secs.length && !masterMatch) return;
 
       const count = readyCount(d);
-      const totalPerDivision = sections.length * 2;
+      const totalPerDivision = totalCount(d);
+      const progressPct = totalPerDivision ? (count / totalPerDivision) * 100 : 0;
 
       cards.push(`
         <article
@@ -310,13 +328,13 @@ function render() {
               aria-valuemin="0"
               aria-valuemax="${totalPerDivision}"
             >
-              <span style="width:${(count / totalPerDivision) * 100}%"></span>
+              <span style="width:${progressPct}%"></span>
             </div>
           </header>
 
           <div class="division-body">
             ${secs
-              .map(({ s, docs }) => {
+              .map(({ s, secNumber, docs }) => {
                 const secKey = `${d.id}:${s.id}`;
                 const panelId = `panel-${escapeHtml(d.id)}-${escapeHtml(s.id)}`;
                 const isOpen = autoExpand || openSections.has(secKey);
@@ -333,7 +351,7 @@ function render() {
                       aria-expanded="${isOpen}"
                       aria-controls="${panelId}"
                     >
-                      <span class="section-number">${s.number}</span>
+                      <span class="section-number">${secNumber}</span>
                       <span class="section-title">
                         ${s.name}
                         <small>${s.desc}</small>
