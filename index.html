@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+
+<!-- ==========================================================================
+     PETA STRUKTUR PROYEK — JEF GROUP RKAT 2027 DOCUMENT HUB
+     ==========================================================================
+     - index.html  : Kerangka halaman utama (file ini)
+     - styles.css  : Tampilan compact, animasi, & custom cursor
+     - data.js     : <== EDIT / TAMBAH LINK DOKUMEN DI FILE INI!
+     - app.js      : Logika akordeon, pencarian, filter, & interaksi kursor
+
+     BAGIAN DI DALAM INDEX.HTML:
+     1. HEAD & STYLESHEET
+     2. HEADER / TOPBAR
+     3. HERO & METRIK RINGKASAN
+     4. WORKSPACE DOKUMEN DIVISI
+     5. FOOTER & TOAST NOTIFIKASI
+     6. SCRIPTS (DATA.JS & APP.JS)
+     ========================================================================== -->
+
+<!-- ==========================================================================
+     [SECTION 1] HEAD & STYLESHEET
+     ========================================================================== -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5ef">
+  <meta name="robots" content="noindex, nofollow">
+  <title>RKAT 2027 — JEF Group Document Hub</title>
+
+  <!-- Stylesheet terpisah -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- ========================================================================
+       [SECTION 2] HEADER / TOPBAR
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="shell">
+      <a class="brand" href="#top" aria-label="JEF Group, halaman utama" data-cursor="Beranda">
+        <div class="brand-icon" aria-hidden="true">J.</div>
+        <div>
+          <div class="brand-name">JEF GROUP</div>
+          <div class="brand-sub">DOCUMENT HUB</div>
+        </div>
+      </a>
+
+      <div class="top-right">
+        <span class="internal">
+          <span class="dot"></span> Internal management
+        </span>
+        <span class="top-year">RKAT 2027</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTAINER
+       ======================================================================== -->
+  <main id="top" class="shell main">
+
+    <!-- ======================================================================
+         [SECTION 3] HERO & METRIK RINGKASAN
+         ====================================================================== -->
+    <section class="hero" aria-label="Ringkasan portal">
+      <div class="hero-main">
+        <div class="eyebrow">
+          <span class="eyebrow-star" aria-hidden="true">✳</span>
+          Rapat Kerja &amp; Anggaran Tahunan
+        </div>
+        <h1>RKAT <span>2027.</span> Document Hub</h1>
+        <p>
+          Satu ruang compact untuk seluruh materi rapat kerja — klik kategori
+          <strong>Annual Report</strong> atau <strong>Annual Plan</strong> untuk membuka dokumen.
+        </p>
+      </div>
+
+      <!-- Kotak metrik (Total Divisi, Tersedia, Belum Ada) diisi oleh app.js -->
+      <div class="hero-side" id="metrics"></div>
+    </section>
+
+    <!-- ======================================================================
+         [SECTION 4] WORKSPACE DOKUMEN DIVISI
+         ====================================================================== -->
+    <section class="workspace" aria-labelledby="workspace-title">
+
+      <!-- 4.1. Judul Workspace & Kolom Pencarian -->
+      <div class="workspace-head">
+        <div>
+          <div class="kicker">01 / Document workspace</div>
+          <div class="workspace-title-wrap">
+            <h2 id="workspace-title">Dokumen Divisi</h2>
+            <p>Klik kategori di tiap divisi untuk membuka atau menutup daftar dokumen.</p>
+          </div>
+        </div>
+
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-4-4" />
+          </svg>
+          <input
+            id="search"
+            type="search"
+            placeholder="Cari divisi atau dokumen..."
+            aria-label="Cari divisi atau dokumen"
+            autocomplete="off"
+          >
+          <button id="clear" class="clear" aria-label="Hapus pencarian" data-cursor="Hapus">✕</button>
+        </div>
+      </div>
+
+      <!-- 4.2. Filter Divisi, Filter Periode & Tombol Buka/Tutup Semua -->
+      <div class="filterbar">
+        <div class="filters" id="divFilters" aria-label="Filter divisi"></div>
+
+        <div class="filter-right">
+          <div class="periods" id="periodFilters" aria-label="Filter periode"></div>
+          <button
+            type="button"
+            id="toggleAllBtn"
+            class="toggle-all-btn"
+            aria-pressed="false"
+            data-cursor="Buka"
+          >
+            Buka Semua
+          </button>
+        </div>
+      </div>
+
+      <!-- 4.3. Grid Kartu Divisi (diisi otomatis oleh app.js) -->
+      <div id="grid" class="division-grid" aria-live="polite"></div>
+
+      <!-- 4.4. Catatan Informasi Akses Dokumen -->
+      <div class="notice">
+        <div class="notice-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5m0-9h.01" />
+          </svg>
+          <span>
+            Dokumen dibuka di Google Workspace mengikuti izin berbagi masing-masing file.
+            Tautan berstatus belum tersedia akan aktif otomatis setelah diisi di <strong>data.js</strong>.
+          </span>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       [SECTION 5] FOOTER & TOAST NOTIFIKASI
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="shell">
+      <span><strong>PT. Juara Entertainment Film</strong> · JEF Group</span>
+      <span>RKAT 2027 · Internal Document Hub · © 2026</span>
+    </div>
+  </footer>
+
+  <!-- Pop-up notifikasi saat menyalin link -->
+  <div id="toast" class="toast" role="status"></div>
+
+  <!-- ========================================================================
+       [SECTION 6] SCRIPTS TERPISAH (DATA LINK & LOGIKA HALAMAN)
+       ======================================================================== -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1381 @@
+/* ============================================================================
+   STYLESHEET UTAMA — JEF GROUP RKAT 2027 DOCUMENT HUB
+   ============================================================================
+   DAFTAR SECTION:
+   1.  Variabel Warna, Spring Curve, & Reset Dasar
+   2.  Cursor Tangan & Efek Klik Ringan
+   3.  Topbar / Header Navigasi (Compact)
+   4.  Layout Utama & Hero Strip (Compact Fit-to-Screen)
+   5.  Workspace Toolbar, Pencarian & Filter Bar
+   6.  Grid & Kartu Divisi (Dengan Spotlight & Micro-Animasi)
+   7.  Akordeon ANNUAL REPORT & ANNUAL PLAN (Buka/Tutup Halus)
+   8.  Item Dokumen & Tombol Aksi
+   9.  Tombol Master Drive Divisi
+   10. Empty State, Notice, Footer & Toast Notifikasi
+   11. Keyframes & Efek Animasi
+   12. Responsif (Tablet, Mobile & Reduced Motion)
+   ============================================================================ */
+
+/* ============================================================================
+   [SECTION 1] VARIABEL WARNA, SPRING CURVE, & RESET DASAR
+   ============================================================================ */
+:root {
+  --bg: #f5f5ef;
+  --paper: #ffffff;
+  --ink: #17251e;
+  --muted: #66726a;
+  --line: #e3e8de;
+  --accent: #d9f76a;
+  --accent-strong: #c8f03d;
+  --dark: #17251e;
+  --radius: 18px;
+  --shadow: 0 10px 30px #24382a0b;
+  --shadow-hover: 0 18px 38px #17251e16;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 12% 0%, #e7f3c845 0%, transparent 38%),
+    radial-gradient(circle at 92% 18%, #d9f76a24 0%, transparent 32%),
+    var(--bg);
+  color: var(--ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+button,
+input,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2.5px solid #759322;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.shell {
+  width: 100%;
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ============================================================================
+   [SECTION 2] CURSOR TANGAN & EFEK KLIK RINGAN
+   ============================================================================ */
+/* Gunakan cursor tangan (pointer) yang responsif di semua elemen interaktif */
+a,
+button,
+[role="button"],
+.section-trigger,
+.chip,
+.toggle-all-btn,
+.doc.ready,
+.master-link:not(.unavailable) {
+  cursor: pointer;
+}
+
+/* Efek ripple ringan sekali klik (GPU-accelerated, tanpa loop pointermove) */
+.cursor-ripple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  border: 1.8px solid #7ea31a;
+  background: #d9f76a33;
+  pointer-events: none;
+  z-index: 9998;
+  will-change: transform, opacity;
+  animation: click-ripple 0.34s var(--ease-smooth) forwards;
+}
+
+/* ============================================================================
+   [SECTION 3] TOPBAR / HEADER NAVIGASI (COMPACT)
+   ============================================================================ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #f5f5efe6;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+  animation: slide-down 0.45s var(--ease-smooth) both;
+}
+
+.topbar .shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  gap: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  height: 32px;
+  width: 32px;
+  border-radius: 10px;
+  background: var(--dark);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -3px;
+  padding-right: 3px;
+  transform: rotate(-5deg);
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.25s ease;
+}
+
+.brand:hover .brand-icon {
+  transform: rotate(6deg) scale(1.08);
+  box-shadow: 0 6px 16px #17251e28;
+}
+
+.brand-name {
+  font-weight: 850;
+  font-size: 13.5px;
+  letter-spacing: -0.35px;
+  line-height: 1.1;
+}
+
+.brand-sub {
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1.4px;
+  font-weight: 700;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.internal {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #5b6b60;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8da548;
+  box-shadow: 0 0 0 0 #8da54877;
+  animation: pulse-dot 2.4s infinite;
+}
+
+.top-year {
+  border: 1px solid var(--line);
+  background: #ffffffaa;
+  border-radius: 99px;
+  padding: 5px 11px;
+  font-weight: 800;
+  font-size: 11px;
+}
+
+/* ============================================================================
+   [SECTION 4] LAYOUT UTAMA & HERO STRIP (COMPACT FIT-TO-SCREEN)
+   ============================================================================ */
+.main {
+  flex: 1;
+  padding-top: 14px;
+  padding-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 12px;
+  align-items: stretch;
+  animation: enter-up 0.5s var(--ease-smooth) both;
+}
+
+.hero-main {
+  background: var(--dark);
+  color: white;
+  border-radius: 20px;
+  padding: 18px 26px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  --px: 0px;
+  --py: 0px;
+}
+
+.hero-main:before,
+.hero-main:after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  transition: transform 0.35s var(--ease-smooth);
+}
+
+.hero-main:before {
+  width: 240px;
+  height: 240px;
+  border: 1px solid #d9f76a33;
+  border-radius: 50%;
+  right: -65px;
+  top: -85px;
+  box-shadow:
+    0 0 0 22px #d9f76a0b,
+    0 0 0 46px #d9f76a0b,
+    0 0 0 70px #d9f76a08;
+  transform: translate(var(--px), var(--py));
+  animation: float-orb 10s ease-in-out infinite alternate;
+}
+
+.hero-main:after {
+  width: 125px;
+  height: 125px;
+  background: linear-gradient(130deg, #d9f76a, #a9ce42);
+  border-radius: 30px;
+  right: -52px;
+  bottom: -62px;
+  transform: rotate(35deg) translate(calc(var(--px) * -0.7), calc(var(--py) * -0.7));
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+  letter-spacing: 1.5px;
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.eyebrow-star {
+  display: inline-block;
+  animation: spin-slow 12s linear infinite;
+}
+
+.hero h1 {
+  font-size: clamp(24px, 2.7vw, 35px);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  margin: 6px 0 6px;
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero p {
+  max-width: 520px;
+  color: #c7d2c8;
+  font-size: 12.5px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* 3 Kotak Metrik Sejajar Horizontal agar Tinggi Compact */
+.hero-side {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metric {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 106px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.25s ease;
+}
+
+.metric:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.metric:first-child {
+  background: var(--accent);
+  border: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.metric:first-child:after {
+  content: '↗';
+  position: absolute;
+  font-size: 64px;
+  line-height: 1;
+  right: 6px;
+  bottom: -10px;
+  color: #17251e12;
+  font-weight: 900;
+  pointer-events: none;
+}
+
+.metric-icon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 750;
+  color: #4f6055;
+}
+
+.metric-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.metric strong {
+  font-size: 32px;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  font-weight: 850;
+  display: block;
+  margin: 4px 0 2px;
+}
+
+.metric small {
+  color: #67746a;
+  font-size: 10px;
+}
+
+/* ============================================================================
+   [SECTION 5] WORKSPACE TOOLBAR, PENCARIAN & FILTER BAR
+   ============================================================================ */
+.workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.workspace-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 14px 0 10px;
+  animation: enter-up 0.55s var(--ease-smooth) 0.06s both;
+}
+
+.workspace-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.kicker {
+  font-size: 9.5px;
+  font-weight: 850;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #70804c;
+}
+
+.workspace-head h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.7px;
+  line-height: 1.15;
+}
+
+.workspace-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px;
+  min-width: 240px;
+  max-width: 320px;
+  flex: 1;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search svg {
+  width: 16px;
+  height: 16px;
+  color: #7b887e;
+}
+
+.search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: 0;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.search input:focus-visible {
+  outline: 0;
+}
+
+.search:focus-within {
+  border-color: #809c37;
+  box-shadow: 0 0 0 3px #b9d55a38;
+}
+
+.clear {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.clear.show {
+  display: grid;
+  place-items: center;
+}
+
+/* Bar Filter Divisi, Periode & Toggle Buka/Tutup Semua */
+.filterbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  animation: enter-up 0.55s var(--ease-smooth) 0.1s both;
+}
+
+.filters,
+.filter-right,
+.periods {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: #ffffffaa;
+  border-radius: 99px;
+  padding: 5.5px 12px;
+  white-space: nowrap;
+  font-size: 11.5px;
+  font-weight: 750;
+  color: #5d695f;
+  transition:
+    transform 0.25s var(--ease-spring),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.chip:hover {
+  background: #e7edda;
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.chip:active {
+  transform: scale(0.95);
+}
+
+.chip.active {
+  background: var(--dark);
+  color: white;
+  border-color: var(--dark);
+}
+
+.periods {
+  padding: 3px;
+  background: #e6eae0;
+  border-radius: 11px;
+}
+
+.periods .chip {
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  padding: 5px 10px;
+}
+
+.periods .chip:hover {
+  transform: none;
+  background: #ffffff80;
+}
+
+.periods .chip.active {
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 2px 6px #17251e14;
+}
+
+.toggle-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px dashed #b9c5ad;
+  background: #f9fbf4;
+  border-radius: 10px;
+  padding: 5.5px 11px;
+  font-size: 11.5px;
+  font-weight: 750;
+  color: #48584b;
+  transition:
+    transform 0.25s var(--ease-spring),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.toggle-all-btn svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.toggle-all-btn.is-expanded svg {
+  transform: rotate(180deg);
+}
+
+.toggle-all-btn:hover {
+  background: var(--accent);
+  border-color: #93b32c;
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+/* ============================================================================
+   [SECTION 6] GRID & KARTU DIVISI (SPOTLIGHT & MICRO-ANIMASI)
+   ============================================================================ */
+.division-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  align-items: start;
+}
+
+.division {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  animation: card-enter 0.52s var(--ease-spring) both;
+  animation-delay: var(--delay, 0ms);
+  transition:
+    transform 0.32s var(--ease-spring),
+    box-shadow 0.28s ease,
+    border-color 0.25s ease;
+}
+
+/* Efek spotlight cahaya halus mengikuti cursor di atas kartu */
+.division::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    #d9f76a26 0%,
+    transparent 65%
+  );
+  transition: opacity 0.28s ease;
+}
+
+.division:hover {
+  transform: translateY(-4px);
+  border-color: #c5d5b3;
+  box-shadow: var(--shadow-hover);
+}
+
+.division:hover::after {
+  opacity: 1;
+}
+
+/* Header Kartu Divisi (Compact Horizontal Layout) */
+.division-header {
+  padding: 13px 15px 11px;
+  background: linear-gradient(130deg, var(--tint), #fff 95%);
+  border-bottom: 1px solid var(--line);
+}
+
+.division-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 9px;
+}
+
+.division-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--color);
+  color: var(--icon-ink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease-spring);
+}
+
+.division:hover .division-icon {
+  transform: rotate(-6deg) scale(1.08);
+}
+
+.division-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.division-title-group {
+  min-width: 0;
+  flex: 1;
+}
+
+.division-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.code {
+  font-size: 9.5px;
+  font-weight: 850;
+  letter-spacing: 1.1px;
+  color: var(--muted);
+  border: 1px solid #17251e16;
+  background: #ffffffaa;
+  border-radius: 99px;
+  padding: 2.5px 8px;
+}
+
+.division h3 {
+  font-size: 16.5px;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  margin: 4px 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progress-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10.5px;
+  margin-bottom: 5px;
+}
+
+.track {
+  height: 5px;
+  background: #17251e12;
+  border-radius: 99px;
+  overflow: hidden;
+  position: relative;
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  background: var(--progress);
+  border-radius: 99px;
+  position: relative;
+  overflow: hidden;
+  animation: grow 0.7s var(--ease-smooth) both;
+}
+
+.track span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #ffffff70, transparent);
+  transform: translateX(-100%);
+  animation: shimmer 2.8s ease-in-out infinite;
+}
+
+.division-body {
+  padding: 10px 12px 12px;
+}
+
+/* ============================================================================
+   [SECTION 7] AKORDEON ANNUAL REPORT & ANNUAL PLAN (BUKA / TUTUP HALUS)
+   ============================================================================ */
+.section {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fcfdf9;
+  overflow: hidden;
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.section + .section {
+  margin-top: 8px;
+}
+
+.section.is-open {
+  border-color: #c8d6b7;
+  background: #ffffff;
+  box-shadow: 0 6px 18px #17251e08;
+}
+
+.section-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: var(--ink);
+  transition: background-color 0.2s ease;
+}
+
+.section-trigger:hover {
+  background: #f2f6ea;
+}
+
+.section-number {
+  font-size: 10.5px;
+  font-weight: 850;
+  background: #e9eee0;
+  border-radius: 8px;
+  min-width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: #5a6a55;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.25s var(--ease-spring);
+}
+
+.section.is-open .section-number {
+  background: var(--dark);
+  color: var(--accent);
+  transform: scale(1.05);
+}
+
+.section-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 11.5px;
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: 0.05px;
+}
+
+.section-title small {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.section-pill {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2.5px 7px;
+  border-radius: 99px;
+  background: #edf1e5;
+  color: #546657;
+  white-space: nowrap;
+}
+
+.section-pill.all-ready {
+  background: #e3f4d7;
+  color: #2c6c39;
+}
+
+.section-chevron {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  transition: transform 0.32s var(--ease-spring), background-color 0.2s ease, color 0.2s ease;
+}
+
+.section-chevron svg {
+  width: 15px;
+  height: 15px;
+}
+
+.section.is-open .section-chevron {
+  transform: rotate(180deg);
+  background: #eef4df;
+  color: var(--ink);
+}
+
+/* Animasi expand/collapse mulus menggunakan CSS Grid rows */
+.section-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.34s var(--ease-smooth),
+    opacity 0.24s ease;
+}
+
+.section.is-open .section-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.section-panel-inner {
+  overflow: hidden;
+  padding: 0 9px;
+  transition: padding 0.3s var(--ease-smooth);
+}
+
+.section.is-open .section-panel-inner {
+  padding: 2px 9px 9px;
+}
+
+/* ============================================================================
+   [SECTION 8] ITEM DOKUMEN & TOMBOL AKSI
+   ============================================================================ */
+.doc {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  margin-top: 6px;
+  min-height: 48px;
+  background: #fff;
+  transform: translateY(-4px);
+  transition:
+    transform 0.26s var(--ease-spring),
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.2s ease;
+}
+
+.section.is-open .doc {
+  transform: translateY(0);
+}
+
+.doc.ready:hover {
+  transform: translateX(3px);
+  border-color: #aec296;
+  background: #fafdf4;
+  box-shadow: 0 4px 12px #17251e0c;
+}
+
+.file-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+.file-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.slides {
+  background: #fff1cf;
+  color: #a36b08;
+}
+
+.sheets {
+  background: #e5f4e7;
+  color: #26764a;
+}
+
+.doc-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 11.5px;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.doc-label small {
+  display: block;
+  font-size: 9.5px;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.doc.pending {
+  border-style: dashed;
+  background: #fafaf8;
+}
+
+.doc.pending .file-icon {
+  filter: grayscale(1);
+  opacity: 0.65;
+}
+
+.pending-label {
+  font-size: 9.5px;
+  color: #8d8068;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.doc-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-btn {
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #718075;
+  width: 26px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: transform 0.25s var(--ease-spring), background-color 0.18s ease, color 0.18s ease;
+}
+
+.icon-btn:hover {
+  background: var(--accent);
+  color: var(--ink);
+  transform: scale(1.12);
+}
+
+.icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.open-btn {
+  background: #edf1e6;
+  color: var(--ink);
+}
+
+/* ============================================================================
+   [SECTION 9] TOMBOL MASTER DRIVE DIVISI
+   ============================================================================ */
+.master {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+
+.master-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--dark);
+  color: white;
+  border: 0;
+  border-radius: 11px;
+  padding: 8.5px 11px;
+  text-align: left;
+  font-weight: 750;
+  font-size: 11.5px;
+  transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.master-link:not(.unavailable):hover {
+  transform: translateY(-2px);
+  background: #23382e;
+  box-shadow: 0 8px 18px #17251e28;
+}
+
+.master-link svg {
+  width: 15px;
+  height: 15px;
+}
+
+.master-link .end {
+  margin-left: auto;
+  color: var(--accent);
+}
+
+.master-link.unavailable {
+  background: #f2f3ef;
+  color: #727c72;
+  border: 1px dashed #d4d9d0;
+  cursor: default;
+}
+
+.master-link small {
+  font-size: 10px;
+  font-weight: 500;
+  margin-left: auto;
+  color: inherit;
+}
+
+/* ============================================================================
+   [SECTION 10] EMPTY STATE, NOTICE, FOOTER & TOAST NOTIFIKASI
+   ============================================================================ */
+.empty {
+  padding: 36px 20px;
+  border: 1px dashed #cbd2c6;
+  text-align: center;
+  border-radius: 18px;
+  color: var(--muted);
+  grid-column: 1 / -1;
+}
+
+.empty svg {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 8px;
+}
+
+.empty strong {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.notice {
+  margin: auto 0 0;
+  padding-top: 12px;
+}
+
+.notice-box {
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  background: #ffffff90;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notice-box svg {
+  width: 15px;
+  height: 15px;
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 10px 0 12px;
+  color: var(--muted);
+  font-size: 11px;
+  background: #f5f5efaa;
+}
+
+.footer .shell {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer strong {
+  color: var(--ink);
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translate(-50%, 18px) scale(0.95);
+  background: var(--dark);
+  color: white;
+  border: 1px solid #d9f76a55;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s var(--ease-spring), opacity 0.22s ease;
+  z-index: 50;
+  box-shadow: 0 12px 30px #17251e45;
+  max-width: calc(100% - 32px);
+  text-align: center;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* ============================================================================
+   [SECTION 11] KEYFRAMES & EFEK ANIMASI
+   ============================================================================ */
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  45% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes float-orb {
+  to {
+    transform: translate(calc(var(--px) - 18px), calc(var(--py) + 18px));
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 #8da54866;
+  }
+  70% {
+    box-shadow: 0 0 0 6px #8da54800;
+  }
+  100% {
+    box-shadow: 0 0 0 0 #8da54800;
+  }
+}
+
+@keyframes click-ripple {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+/* ============================================================================
+   [SECTION 12] RESPONSIF (TABLET, MOBILE & REDUCED MOTION)
+   ============================================================================ */
+@media (max-width: 1080px) {
+  .shell {
+    padding: 0 20px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .division-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .shell {
+    padding: 0 14px;
+  }
+  .topbar .shell {
+    height: 50px;
+  }
+  .top-year {
+    display: none;
+  }
+  .internal {
+    font-size: 9px;
+  }
+  .hero-main {
+    padding: 18px 18px;
+  }
+  .hero-side {
+    gap: 8px;
+  }
+  .metric {
+    min-height: 92px;
+    padding: 10px 11px;
+    border-radius: 14px;
+  }
+  .metric strong {
+    font-size: 26px;
+  }
+  .metric-icon {
+    font-size: 9.5px;
+    gap: 4px;
+  }
+  .metric-icon svg {
+    width: 13px;
+    height: 13px;
+  }
+  .workspace-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .search {
+    max-width: none;
+    min-width: 0;
+  }
+  .division-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .filterbar,
+  .filter-right {
+    width: 100%;
+  }
+  .periods {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .periods .chip {
+    flex: 1;
+  }
+  .footer .shell {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .notice-box {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .cursor-ripple {
+    display: none !important;
+  }
+}
