@@ -76,13 +76,13 @@ const divisions = [
 
     // 01. Annual Report RKAT 2026 (Laporan Realisasi)
     report: {
-      deck: '',
+      deck: 'https://docs.google.com/presentation/d/1e-WSjxzKy_0DbnbQdaoUXWk3bfxzvoVTE_BEjZyZq9w',
       sheet: 'https://docs.google.com/spreadsheets/d/1L-KrQNeZg_LQA1UMcMUtLiY8UK0rLmBVgOqcPxJ-apQ',
     },
 
     // 02. Annual Plan RKAT 2027 (Rencana Kerja & Anggaran)
     plan: {
-      deck: 'https://docs.google.com/presentation/d/1vY3qScWpUIZGAWSgprL1U_DTtNlyUsb8LhzxbPS5zrs',
+      deck: 'https://docs.google.com/presentation/d/1L1L9QQFpxeIcDeBiwpeOX3HENs4EfpcySXWRp7Mr4Cg',
       sheet: 'https://sus4sb24iimx.sg.larksuite.com/sheets/Ke8hsxE54hL5mWtwXxVl7fsYg9g',
     },
   },
