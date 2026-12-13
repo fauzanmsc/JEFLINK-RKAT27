@@ -14,6 +14,17 @@
    ============================================================================ */
 
 // ============================================================================
+// [SECTION 0] KARTU KHUSUS — SHEET MASTER RKAT 2026
+// ============================================================================
+const masterSheet = {
+  badge: 'MASTER CONSOLIDATION',
+  platform: 'Google Sheets',
+  title: 'SHEET MASTER RKAT 2026',
+  desc: 'Dokumen induk rekapitulasi, monitoring realisasi, & konsolidasi RKAT 2026 seluruh divisi JEF Group.',
+  url: 'https://docs.google.com/spreadsheets/d/1xPBl9DH6xQY7wsXV4GS6O4yy6vCwCjSiZ2MAhxKfb1M',
+};
+
+// ============================================================================
 // [SECTION 1] DAFTAR DIVISI & TAUTAN DOKUMEN
 // ============================================================================
 const divisions = [
@@ -66,13 +77,13 @@ const divisions = [
     // 01. Annual Report RKAT 2026 (Laporan Realisasi)
     report: {
       deck: '',
-      sheet: '',
+      sheet: 'https://docs.google.com/spreadsheets/d/1L-KrQNeZg_LQA1UMcMUtLiY8UK0rLmBVgOqcPxJ-apQ',
     },
 
     // 02. Annual Plan RKAT 2027 (Rencana Kerja & Anggaran)
     plan: {
       deck: 'https://docs.google.com/presentation/d/1vY3qScWpUIZGAWSgprL1U_DTtNlyUsb8LhzxbPS5zrs',
-      sheet: '',
+      sheet: 'https://sus4sb24iimx.sg.larksuite.com/sheets/Ke8hsxE54hL5mWtwXxVl7fsYg9g',
     },
   },
 
@@ -123,7 +134,7 @@ const divisions = [
 
     // 01. Annual Report RKAT 2026 (Laporan Realisasi)
     report: {
-      deck: '',
+      deck: 'https://docs.google.com/presentation/d/1Nv_gr5GI4GT2GojfLul8vXBinr8Bg0ieLzcwu1-Wh68',
       sheet: 'https://docs.google.com/spreadsheets/d/1v_H1yEHqERmTlO5-xgXwf2CQ0wZQB0thEPvI8c2U-00',
     },
 

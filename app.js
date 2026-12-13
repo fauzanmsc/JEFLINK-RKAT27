@@ -182,6 +182,7 @@ let metricsRenderedOnce = false;
 const openSections = new Set();
 
 const grid = document.getElementById('grid');
+const masterSpotlightEl = document.getElementById('masterSpotlight');
 const metricsEl = document.getElementById('metrics');
 const globalProgressEl = document.getElementById('globalProgress');
 const divFiltersEl = document.getElementById('divFilters');
@@ -358,8 +359,63 @@ function renderRecentBar() {
 }
 
 // ============================================================================
-// [SECTION 7] RENDER GLOBAL PROGRESS & METRIK INTERAKTIF
+// [SECTION 7] RENDER MASTER SPOTLIGHT, GLOBAL PROGRESS & METRIK INTERAKTIF
 // ============================================================================
+function renderMasterSpotlight() {
+  if (!masterSpotlightEl || typeof masterSheet === 'undefined') return;
+  const url = safeUrl(masterSheet.url);
+  const titleHtml = escapeHtml(masterSheet.title).replace(
+    /(2026)/,
+    '<span>$1</span>'
+  );
+
+  masterSpotlightEl.innerHTML = `
+    <article class="master-card">
+      <div class="master-card-left">
+        <div class="master-card-icon" aria-hidden="true">${icon('sheets')}</div>
+        <div class="master-card-info">
+          <div class="master-card-badges">
+            <span class="master-pill">
+              <span class="master-pill-dot" aria-hidden="true"></span>
+              ${escapeHtml(masterSheet.badge || 'MASTER DOCUMENT')}
+            </span>
+            <span class="master-platform">${escapeHtml(masterSheet.platform || 'Google Sheets')}</span>
+          </div>
+          <h2 class="master-card-title">${titleHtml}</h2>
+          <p class="master-card-desc">${escapeHtml(masterSheet.desc || '')}</p>
+        </div>
+      </div>
+
+      <div class="master-card-actions">
+        ${
+          url
+            ? `<button
+                type="button"
+                class="master-copy-btn"
+                data-copy="${escapeHtml(url)}"
+                title="Salin tautan ${escapeHtml(masterSheet.title)}"
+              >
+                ${icon('copy')}<span>Salin Link</span>
+              </button>
+              <a
+                class="master-cta-btn"
+                href="${escapeHtml(url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-code="MASTER"
+                data-track-label="${escapeHtml(masterSheet.title)}"
+                data-track-color="#173827"
+                data-track-ink="#d9f76a"
+              >
+                <span>Buka Master Sheet</span>${icon('external')}
+              </a>`
+            : `<span class="master-cta-btn unavailable">Tautan belum tersedia</span>`
+        }
+      </div>
+    </article>
+  `;
+}
+
 function renderMetrics() {
   const allReady = divisions.reduce((sum, d) => sum + readyCount(d), 0);
   const total = divisions.reduce((sum, d) => sum + totalCount(d), 0);
@@ -890,6 +946,39 @@ function resetAllFilters() {
 // [SECTION 10] EVENT LISTENER (AKORDEON, FILTER, PENCARIAN, SHORTCUT, SHARE)
 // ============================================================================
 
+// Klik pada Kartu Khusus Sheet Master RKAT 2026 (Salin Link & Track Recent)
+masterSpotlightEl?.addEventListener('click', (e) => {
+  const copyBtn = e.target.closest('[data-copy]');
+  if (copyBtn) {
+    copyText(
+      copyBtn.dataset.copy,
+      `Tautan ${masterSheet.title} berhasil disalin.`,
+      copyBtn
+    );
+    return;
+  }
+
+  const trackedLink = e.target.closest('a[data-track-code]');
+  if (trackedLink) {
+    recordRecentLink({
+      code:  trackedLink.dataset.trackCode,
+      label: trackedLink.dataset.trackLabel,
+      color: trackedLink.dataset.trackColor,
+      ink:   trackedLink.dataset.trackInk,
+      url:   trackedLink.href,
+    });
+  }
+});
+
+// Spotlight halus mengikuti cursor di atas kartu khusus
+masterSpotlightEl?.addEventListener('pointermove', (e) => {
+  const card = e.target.closest('.master-card');
+  if (!card) return;
+  const rect = card.getBoundingClientRect();
+  card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+  card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+});
+
 // Klik Kotak Metrik Hero untuk Filter Status (Semua / Tersedia / Belum Ada)
 metricsEl.addEventListener('click', (e) => {
   const card = e.target.closest('[data-status]');
@@ -1119,6 +1208,7 @@ function initClickRipple() {
 // ============================================================================
 initTheme();
 loadStateFromUrl();
+renderMasterSpotlight();
 renderMetrics();
 renderFilters();
 renderRecentBar();
