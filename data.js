@@ -76,7 +76,7 @@ const divisions = [
 
     // 01. Annual Report RKAT 2026 (Laporan Realisasi)
     report: {
-      deck: 'https://docs.google.com/presentation/d/1e-WSjxzKy_0DbnbQdaoUXWk3bfxzvoVTE_BEjZyZq9w',
+      deck: 'https://docs.google.com/presentation/d/1XAbi1sHRSmQtRSF-bu3VLPGNOWSnp_IYqVISLX7yZrM',
       sheet: 'https://docs.google.com/spreadsheets/d/1L-KrQNeZg_LQA1UMcMUtLiY8UK0rLmBVgOqcPxJ-apQ',
     },
 
