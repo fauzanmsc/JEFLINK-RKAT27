@@ -53,7 +53,7 @@ const divisions = [
 
     // 02. Annual Plan RKAT 2027 (Rencana Kerja & Anggaran)
     plan: {
-      deck: 'https://docs.google.com/presentation/d/1Zen5KoXP0tTFR2RurOdkq-4o8ufsS5quM3cgrrTm4sI',
+      deck: 'https://docs.google.com/presentation/d/1HCpo9kHxbDOmadcWRomDaC4paaK7H2lHvhCxAWVnlAA',
       sheet: 'https://rr4tbh7qty.sg.larksuite.com/wiki/RuUNwtQtOiuNMakT5gDlAXJNgdg',
     },
   },
