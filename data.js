@@ -14,15 +14,54 @@
    ============================================================================ */
 
 // ============================================================================
-// [SECTION 0] KARTU KHUSUS — SHEET MASTER RKAT 2026
+// [SECTION 0] KARTU KHUSUS — DOKUMEN MASTER & REFERENSI UTAMA RKAT
 // ============================================================================
-const masterSheet = {
-  badge: 'MASTER CONSOLIDATION',
-  platform: 'Google Sheets',
-  title: 'SHEET MASTER RKAT 2026',
-  desc: 'Dokumen induk rekapitulasi, monitoring realisasi, & konsolidasi RKAT 2026 seluruh divisi JEF Group.',
-  url: 'https://docs.google.com/spreadsheets/d/1xPBl9DH6xQY7wsXV4GS6O4yy6vCwCjSiZ2MAhxKfb1M',
-};
+const masterLinks = [
+  {
+    id: 'master-rkat-2026',
+    code: 'MASTER 26',
+    badge: 'MASTER CONSOLIDATION',
+    platform: 'Google Sheets',
+    icon: 'sheets',
+    cta: 'Buka Master Sheet',
+    title: 'SHEET MASTER RKAT 2026',
+    desc: 'Dokumen induk rekapitulasi, monitoring realisasi, & konsolidasi RKAT 2026 seluruh divisi JEF Group.',
+    url: 'https://docs.google.com/spreadsheets/d/1xPBl9DH6xQY7wsXV4GS6O4yy6vCwCjSiZ2MAhxKfb1M',
+  },
+  {
+    id: 'outline-pleno-3-2027',
+    code: 'PLENO III',
+    badge: 'OUTLINE PLENO III',
+    platform: 'Lark Sheets',
+    icon: 'lark',
+    cta: 'Buka Outline Materi',
+    title: 'OUTLINE MATERI - PLENO III - RKAT 2027',
+    desc: 'Outline susunan materi dan panduan pembahasan Pleno III RKAT 2027 seluruh divisi.',
+    url: 'https://ajpy10xgog0t.jp.larksuite.com/sheets/BnC2sQRyDhuBkotAynCjMkxXpYb',
+  },
+  {
+    id: 'master-cross-division-2027',
+    code: 'CROSS DIV',
+    badge: 'CROSS DIVISION',
+    platform: 'Google Sheets',
+    icon: 'sheets',
+    cta: 'Buka Master Sheet',
+    title: 'MASTER SHEET - CROSS DIVISION - RKAT 2027',
+    desc: 'Dokumen induk sinkronisasi dan kolaborasi program lintas divisi RKAT 2027.',
+    url: 'https://docs.google.com/spreadsheets/d/1PPU59m54Qk4xoWYbf5lKWSutraMfeZ1He99L9Ilr_1E',
+  },
+  {
+    id: 'folder-drive-rkat-2027',
+    code: 'DRIVE 27',
+    badge: 'MASTER REPOSITORY',
+    platform: 'Google Drive',
+    icon: 'folder',
+    cta: 'Buka Folder Drive',
+    title: 'FOLDER DRIVE RKAT 2027',
+    desc: 'Folder induk Google Drive penyimpanan seluruh materi, file, dan referensi RKAT 2027.',
+    url: 'https://drive.google.com/drive/u/0/folders/1wTO9iYzFVv9MVCHoZQiKjY_VVRmHQjrJ',
+  },
+];
 
 // ============================================================================
 // [SECTION 1] DAFTAR DIVISI & TAUTAN DOKUMEN
@@ -169,7 +208,7 @@ const divisions = [
 
     // 02. Annual Plan RKAT 2027 (Rencana Kerja & Anggaran)
     plan: {
-      deck: 'https://docs.google.com/presentation/d/1Vfe1K0k4BCCP4hwHhBK3sknybUh0a1MQ075aWUyiLCg',
+      deck: 'https://docs.google.com/presentation/d/1RkTnJUAVmvrevvDAegVR22_6VT2NuF9OUnbHz8Pz-x4',
       sheet: 'https://docs.google.com/spreadsheets/d/1E_NvlIRNRrNE6nf1KZmuq1rffuDJB1pXU5jtUepWt9k',
     },
   },

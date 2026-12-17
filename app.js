@@ -361,58 +361,116 @@ function renderRecentBar() {
 // ============================================================================
 // [SECTION 7] RENDER MASTER SPOTLIGHT, GLOBAL PROGRESS & METRIK INTERAKTIF
 // ============================================================================
+function resolveMasterMeta(item, url) {
+  const lower = (url || '').toLowerCase();
+  let fallbackPlatform = 'Google Sheets';
+  let fallbackIcon = 'sheets';
+  let fallbackCta = 'Buka Dokumen';
+
+  if (lower.includes('drive.google.com')) {
+    fallbackPlatform = 'Google Drive';
+    fallbackIcon = 'folder';
+    fallbackCta = 'Buka Folder';
+  } else if (lower.includes('larksuite.com') || lower.includes('feishu.cn')) {
+    fallbackPlatform = lower.includes('/sheets/') ? 'Lark Sheets' : 'Lark Wiki';
+    fallbackIcon = 'lark';
+    fallbackCta = 'Buka Dokumen';
+  } else if (lower.includes('docs.google.com/spreadsheets')) {
+    fallbackPlatform = 'Google Sheets';
+    fallbackIcon = 'sheets';
+    fallbackCta = 'Buka Sheet';
+  } else if (lower.includes('docs.google.com/presentation')) {
+    fallbackPlatform = 'Google Slides';
+    fallbackIcon = 'slides';
+    fallbackCta = 'Buka Deck';
+  }
+
+  return {
+    platform: item.platform || fallbackPlatform,
+    iconKey:  item.icon || fallbackIcon,
+    cta:      item.cta || fallbackCta,
+  };
+}
+
 function renderMasterSpotlight() {
-  if (!masterSpotlightEl || typeof masterSheet === 'undefined') return;
-  const url = safeUrl(masterSheet.url);
-  const titleHtml = escapeHtml(masterSheet.title).replace(
-    /(2026)/,
-    '<span>$1</span>'
-  );
+  if (!masterSpotlightEl) return;
+  const list =
+    typeof masterLinks !== 'undefined' && Array.isArray(masterLinks)
+      ? masterLinks
+      : typeof masterSheet !== 'undefined'
+        ? [masterSheet]
+        : [];
+
+  if (!list.length) {
+    masterSpotlightEl.innerHTML = '';
+    return;
+  }
+
+  const cardsHtml = list
+    .map((item, idx) => {
+      const url = safeUrl(item.url);
+      const meta = resolveMasterMeta(item, url);
+      const titleHtml = escapeHtml(item.title).replace(
+        /(2026|2027)/g,
+        '<span>$1</span>'
+      );
+      const trackCode = item.code || 'MASTER';
+
+      return `
+        <article class="master-card" style="--delay:${idx * 45}ms">
+          <div class="master-card-top">
+            <div class="master-card-icon is-${escapeHtml(meta.iconKey)}" aria-hidden="true">${icon(meta.iconKey)}</div>
+            <div class="master-card-badges">
+              <span class="master-pill">
+                <span class="master-pill-dot" aria-hidden="true"></span>
+                ${escapeHtml(item.badge || 'MASTER DOCUMENT')}
+              </span>
+              <span class="master-platform">${escapeHtml(meta.platform)}</span>
+            </div>
+          </div>
+
+          <div class="master-card-info">
+            <h2 class="master-card-title">${titleHtml}</h2>
+            ${item.desc ? `<p class="master-card-desc">${escapeHtml(item.desc)}</p>` : ''}
+          </div>
+
+          <div class="master-card-actions">
+            ${
+              url
+                ? `<a
+                    class="master-cta-btn"
+                    href="${escapeHtml(url)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-code="${escapeHtml(trackCode)}"
+                    data-track-label="${escapeHtml(item.title)}"
+                    data-track-color="#173827"
+                    data-track-ink="#d9f76a"
+                  >
+                    <span>${escapeHtml(meta.cta)}</span>${icon('external')}
+                  </a>
+                  <button
+                    type="button"
+                    class="master-copy-btn"
+                    data-copy="${escapeHtml(url)}"
+                    data-copy-title="${escapeHtml(item.title)}"
+                    title="Salin tautan ${escapeHtml(item.title)}"
+                    aria-label="Salin tautan ${escapeHtml(item.title)}"
+                  >
+                    ${icon('copy')}
+                  </button>`
+                : `<span class="master-cta-btn unavailable">Tautan belum tersedia</span>`
+            }
+          </div>
+        </article>
+      `;
+    })
+    .join('');
 
   masterSpotlightEl.innerHTML = `
-    <article class="master-card">
-      <div class="master-card-left">
-        <div class="master-card-icon" aria-hidden="true">${icon('sheets')}</div>
-        <div class="master-card-info">
-          <div class="master-card-badges">
-            <span class="master-pill">
-              <span class="master-pill-dot" aria-hidden="true"></span>
-              ${escapeHtml(masterSheet.badge || 'MASTER DOCUMENT')}
-            </span>
-            <span class="master-platform">${escapeHtml(masterSheet.platform || 'Google Sheets')}</span>
-          </div>
-          <h2 class="master-card-title">${titleHtml}</h2>
-          <p class="master-card-desc">${escapeHtml(masterSheet.desc || '')}</p>
-        </div>
-      </div>
-
-      <div class="master-card-actions">
-        ${
-          url
-            ? `<button
-                type="button"
-                class="master-copy-btn"
-                data-copy="${escapeHtml(url)}"
-                title="Salin tautan ${escapeHtml(masterSheet.title)}"
-              >
-                ${icon('copy')}<span>Salin Link</span>
-              </button>
-              <a
-                class="master-cta-btn"
-                href="${escapeHtml(url)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-track-code="MASTER"
-                data-track-label="${escapeHtml(masterSheet.title)}"
-                data-track-color="#173827"
-                data-track-ink="#d9f76a"
-              >
-                <span>Buka Master Sheet</span>${icon('external')}
-              </a>`
-            : `<span class="master-cta-btn unavailable">Tautan belum tersedia</span>`
-        }
-      </div>
-    </article>
+    <div class="master-grid ${list.length === 1 ? 'is-single' : ''}">
+      ${cardsHtml}
+    </div>
   `;
 }
 
@@ -946,13 +1004,14 @@ function resetAllFilters() {
 // [SECTION 10] EVENT LISTENER (AKORDEON, FILTER, PENCARIAN, SHORTCUT, SHARE)
 // ============================================================================
 
-// Klik pada Kartu Khusus Sheet Master RKAT 2026 (Salin Link & Track Recent)
+// Klik pada Kartu Khusus Dokumen Master & Referensi Utama (Salin Link & Track Recent)
 masterSpotlightEl?.addEventListener('click', (e) => {
   const copyBtn = e.target.closest('[data-copy]');
   if (copyBtn) {
+    const label = copyBtn.dataset.copyTitle || 'dokumen';
     copyText(
       copyBtn.dataset.copy,
-      `Tautan ${masterSheet.title} berhasil disalin.`,
+      `Tautan ${label} berhasil disalin.`,
       copyBtn
     );
     return;
